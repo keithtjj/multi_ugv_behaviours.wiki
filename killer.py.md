@@ -3,11 +3,11 @@ Node for engaging targets detected by exploring UGV running `hunter.py`.
 
 ## ROS Published Topics
 **/cmd_vel** (TwistStamped): Velocity commands for UGV.  
-**/engage** (Bool): For communicating with `navi.py`.
+**/engage** (Bool): For communicating with `navi.py`.  
 **/del_model_out** (String): Name of Gazebo model to delete.
 
 ## ROS Subscribed Topics  
-**/arrival** (String): For communicating with `navi.py`.
+**/arrival** (String): For communicating with `navi.py`.  
 **/state_estimation** (Odometry): Odometry of robot.  
 **/detection** (Detections): Output detections from YOLO node.
 
