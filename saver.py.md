@@ -3,11 +3,19 @@ Overall node for background tasks in explorer UGV. Previously used to save data 
 ## ROS Published Topics
 **/way_point**: For sending waypoints to AEDE.  
 **/poi_out**: For sending POI test message.  
-**/refresh_mqtt**: To refresh subbed topics. (Not in use)   
+
 ## ROS Subscribed Topics  
 **/tare_way_point**: Waypoint output by TARE.  
-**/state_estimation**: Odometry of robot.  
 **/toggle_wp**: To turn on and off `/tare_way_point` rebro.  
-**/del_model_in**: Name of Gazebo model to delete.
+**/del_model_in**: Name of Gazebo model to delete.  
+
 ## Functions
-To be filled in.
+#### del_model(model:str)
+Callback for `/del_model_in`.  
+Calls Gazebo service to delete model named `model`.  
+#### wp_rebro(data:PointStamped)
+Callback for `/tare_way_point`.  
+Rebro to `/way_point` when `tare_mode = True`.  
+#### tare_switch(tog:Bool)
+Callback for `/toggle_wp`.  
+Set `tare_mode = tog.data`.
