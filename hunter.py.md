@@ -5,14 +5,16 @@ Node for managing detections from YOLO node output.
 **/poi_out** (PoseStamped): For sending POI message.  
 
 ## ROS Subscribed Topics  
-**/state_estimation** (Odometry): Odometry of robot.  
-**/detection** (Detections): Output detections from YOLO node.
+**/detection** (Detections): Output detections from YOLO node.  
+**/registered_scan** (PointCloud2): Lidar scan in `map` frame.  
+**/camera/camera_info** (CameraInfo): Camera info.  
 
 ## Functions
-#### compare_pose(r: int, name: str)
+#### compare_pois(poi:PointStamped, r: int, name: str)
 Checks if current POIs of type `name` is in range `r` of past POIs in `poi_list` of the same type.  
-Returns `True` if no past POIs in range
+Returns `True` if no past POIs in range.
 
-#### process_detects(detects: Detections)
-Loops through detections in `detects`.  
-If `compare_pose` returns `True`, append to `poi_list` and publish on `/poi_out`.
+#### poi_callback(det_msg: Detections, scan_msg: PointCloud2, info_msg: CameraInfo)
+Callback for `/detection /registered_scan /camera/camera_info`.  
+Loop through all detections and find corresponding point in pointcloud.  
+If not in range of past POIs, append to `poi_list` and publish to `/poi_out`.
